@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karta produktu — Absolutus</title>
+<meta name="description" content="Karta produktu w salonie Absolutus w Kielcach.">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body class="pbody">
+<div id="app"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/product.js"></script>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get("id");
+  var it = window.DATA.filter(function(x){ return String(x.id) === String(id); })[0];
+  if(!it){
+    document.getElementById("app").innerHTML = '<div style="padding:60px 26px;font-family:sans-serif">Nie znaleziono produktu. <a href="index.html#asortyment">Wróć do asortymentu</a></div>';
+    return;
+  }
+  document.getElementById("app").innerHTML = window.buildProductBody(it, {links:true, closeBtn:false});
+  document.title = it.n + " — Absolutus";
+  window.bindProductPage(document);
+})();
+</script>
+</body>
+</html>
